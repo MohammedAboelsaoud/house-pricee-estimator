@@ -21,8 +21,6 @@ A data science project that combines King County residential real estate data (`
    ## Project Phases Overview (Phases 3–5)
 
 
-   dareen:
-
 ### Phase 3: Data Preparation & Spatial Joining
 * Cleaned and prepared house sales data (`clean_houses.py` / `01_data_prep_and_...`).
 * Fetched seismic/earthquake data (`fetch_quakes.py`) and performed spatial joining (`spatial_join.py`) to link house locations with nearby earthquake features (such as distance to nearest quake and quake counts within radius) into `data/processed/houses_with_quakes.csv`.
@@ -39,3 +37,5 @@ A data science project that combines King County residential real estate data (`
 * Selected **XGBoost** as the final model based on the highest `R²` and lowest `RMSE` and `MAE`.
 * Exported comparison metrics to `results/model_comparison.csv` and extracted top feature importances for interpretability.
 *
+
+the link for the live [app](https://house-pricee-estimator.streamlit.app/)
