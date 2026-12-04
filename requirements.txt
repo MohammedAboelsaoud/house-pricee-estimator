@@ -3,7 +3,7 @@ numpy
 scipy
 matplotlib
 seaborn
-scikit-learn
 streamlit
 xgboost
 joblib
+scikit-learn==1.8.0
