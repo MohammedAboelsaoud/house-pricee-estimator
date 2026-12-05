@@ -22,16 +22,28 @@ except FileNotFoundError:
     st.error("Model file not found. Run `python train_model.py` first.")
     st.stop()
 
+
+
 values = {}
 with st.form("house_inputs"):
     for feature in bundle["feature_cols"]:
         values[feature] = st.number_input(
             feature.replace("_", " ").title(),
-            value=0.0,
+            value=None,
+            placeholder="Enter a value",
         )
     submitted = st.form_submit_button("Estimate price")
 
 if submitted:
+    missing = [
+        name.replace("_", " ").title()
+        for name, value in values.items()
+        if value is None
+    ]
+    if missing:
+        st.error("Please enter a value for every field before estimating.")
+        st.stop()
+
     row = pd.DataFrame(
         [[values[name] for name in bundle["feature_cols"]]],
         columns=bundle["feature_cols"],
